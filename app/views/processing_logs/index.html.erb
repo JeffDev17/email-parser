@@ -1,0 +1,69 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2>Processing Logs</h2>
+  <div>
+    <%= link_to "All", processing_logs_path, class: "btn btn-sm btn-outline-secondary" %>
+    <%= link_to "Success", processing_logs_path(status: :success), class: "btn btn-sm btn-outline-success" %>
+    <%= link_to "Failures", processing_logs_path(status: :failure), class: "btn btn-sm btn-outline-danger" %>
+  </div>
+</div>
+
+<% if @processing_logs.any? %>
+  <div class="card shadow">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover">
+          <thead class="table-light">
+            <tr>
+              <th>Status</th>
+              <th>Filename</th>
+              <th>Sender</th>
+              <th>Extracted Data / Error</th>
+              <th>Processed At</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% @processing_logs.each do |log| %>
+              <tr>
+                <td>
+                  <% if log.success? %>
+                    <span class="badge bg-success">Success</span>
+                  <% else %>
+                    <span class="badge bg-danger">Failure</span>
+                  <% end %>
+                </td>
+                <td><code><%= log.filename %></code></td>
+                <td><small><%= log.sender %></small></td>
+                <td>
+                  <% if log.success? %>
+                    <% if log.extracted_data.present? %>
+                      <small>
+                        <strong>Name:</strong> <%= log.extracted_data['name'] %><br>
+                        <strong>Email:</strong> <%= log.extracted_data['email'] || '-' %><br>
+                        <strong>Phone:</strong> <%= log.extracted_data['phone'] || '-' %><br>
+                        <strong>Product:</strong> <%= log.extracted_data['product_code'] %>
+                      </small>
+                    <% end %>
+                  <% else %>
+                    <div class="text-danger">
+                      <small><%= log.error_message %></small>
+                    </div>
+                  <% end %>
+                </td>
+                <td><%= log.created_at.strftime("%d/%m/%Y %H:%M:%S") %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <%= paginate @processing_logs if defined?(Kaminari) %>
+  </div>
+<% else %>
+  <div class="alert alert-info">
+    <h5>No processing logs yet</h5>
+    <p class="mb-0">Processing logs will appear here after you upload email files.</p>
+  </div>
+<% end %>

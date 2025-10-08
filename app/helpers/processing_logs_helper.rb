@@ -1,0 +1,2 @@
+module ProcessingLogsHelper
+end

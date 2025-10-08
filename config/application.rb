@@ -38,5 +38,8 @@ module EmailParser
 
     # Don't generate system test files.
     config.generators.system_tests = nil
+
+    # Configure Sidekiq as ActiveJob backend
+    config.active_job.queue_adapter = :sidekiq
   end
 end

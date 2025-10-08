@@ -4,8 +4,11 @@
 # belong in git's global ignore instead:
 # `$XDG_CONFIG_HOME/git/ignore` or `~/.config/git/ignore`
 
+# Arquivos de documentação interna (não fazer push)
 /desafio.txt
 /ARQUITECTURE.md
+/AULA_RSPEC.md
+
 # Ignore bundler config.
 /.bundle
 

@@ -1,0 +1,44 @@
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card shadow">
+      <div class="card-header bg-primary text-white">
+        <h4 class="mb-0">Upload Email (.eml)</h4>
+      </div>
+      <div class="card-body">
+        <p class="text-muted">
+          Upload an .eml file to process and extract customer information.
+          The email will be processed in the background.
+        </p>
+
+        <%= form_with url: emails_path, method: :post, multipart: true, class: "mt-4" do |form| %>
+          <div class="mb-3">
+            <%= form.label :email_file, "Select .eml file", class: "form-label" %>
+            <%= form.file_field :email_file, 
+                accept: ".eml", 
+                class: "form-control", 
+                required: true %>
+            <div class="form-text">Only .eml files are accepted</div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <%= form.submit "Upload and Process", class: "btn btn-primary btn-lg" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="mt-4">
+      <h5>Quick Links</h5>
+      <div class="list-group">
+        <%= link_to customers_path, class: "list-group-item list-group-item-action" do %>
+          <strong>View Customers</strong>
+          <small class="d-block text-muted">See all extracted customer information</small>
+        <% end %>
+        <%= link_to processing_logs_path, class: "list-group-item list-group-item-action" do %>
+          <strong>Processing Logs</strong>
+          <small class="d-block text-muted">View processing history (successes and failures)</small>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
