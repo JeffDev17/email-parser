@@ -1,5 +1,14 @@
 class EmailProcessor
-  PARSERS = [ Parsers::SupplierAParser, Parsers::PartnerBParser ].freeze
+  def self.parsers
+    load_parsers! if Parsers::BaseParser.descendants.empty?
+    Parsers::BaseParser.descendants.sort_by(&:name)
+  end
+
+  def self.load_parsers!
+    Dir[Rails.root.join("app/services/parsers/*_parser.rb")].each do |file|
+      require_dependency file
+    end
+  end
 
   def self.process(file_path)
     new(file_path).process
@@ -14,8 +23,8 @@ class EmailProcessor
     mail = read_email
     sender = mail.from&.first
     parser_class = find_parser(mail)
-    parser = parser_class.new(mail)  # ← INSTANCIA o parser
-    extracted_data = parser.parse    # ← Chama método de instância
+    parser = parser_class.new(mail)
+    extracted_data = parser.parse
 
     validate_contact_info!(extracted_data)
 
@@ -48,7 +57,7 @@ class EmailProcessor
   end
 
   def find_parser(mail)
-    PARSERS.find { |p| p.can_handle?(mail) } ||
+    self.class.parsers.find { |p| p.can_handle?(mail) } ||
       raise("No parser found for sender: #{mail.from&.first}")
   end
 

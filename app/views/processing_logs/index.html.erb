@@ -58,9 +58,9 @@
     </div>
   </div>
 
-  <div class="mt-3">
-    <%= paginate @processing_logs if defined?(Kaminari) %>
-  </div>
+  <nav class="mt-4 d-flex justify-content-center">
+    <%= paginate @processing_logs, class: 'pagination' if defined?(Kaminari) %>
+  </nav>
 <% else %>
   <div class="alert alert-info">
     <h5>No processing logs yet</h5>

@@ -1,2 +1,30 @@
 @import 'bootstrap/scss/bootstrap';
 @import 'bootstrap-icons/font/bootstrap-icons';
+
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+  
+  a, span {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dee2e6;
+    border-radius: 0.25rem;
+    text-decoration: none;
+    color: #0d6efd;
+    
+    &:hover {
+      background-color: #e9ecef;
+    }
+  }
+  
+  .current {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+  }
+  
+  .disabled {
+    color: #6c757d;
+    pointer-events: none;
+  }
+}
