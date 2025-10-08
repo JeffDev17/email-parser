@@ -24,6 +24,7 @@ gem "mail"
 
 # Background jobs
 gem "sidekiq"
+gem "sidekiq-cron"
 gem "redis"
 
 # Pagination
