@@ -63,39 +63,19 @@ git clone https://github.com/JeffDev17/email-parser.git
 cd email-parser
 ```
 
-### 2. Configure as Variáveis de Ambiente
+### 2. Suba o Ambiente
 
 ```bash
-cp docker.env.example docker.env
+docker-compose up --build
 ```
 
-A configuração padrão já funciona. Edite apenas se necessário.
+Aguarde a mensagem: `Listening on http://0.0.0.0:3000`
 
-### 3. Suba o Ambiente
-
-Este comando irá construir e iniciar PostgreSQL, Redis, Rails e Sidekiq:
-
-```bash
-docker-compose up --build -d
-```
-
-Aguarde 1-2 minutos para que todos os serviços inicializem.
-
-### 4. Configure o Banco de Dados
-
-```bash
-docker-compose exec web rails db:create db:migrate
-```
-
-### 5. Acesse a Aplicação
+### 3. Acesse a Aplicação
 
 Abra o navegador: **http://localhost:3000**
 
-### Parar o Ambiente
-
-```bash
-docker-compose down
-```
+**Pronto!** O sistema está funcionando.
 
 ---
 
