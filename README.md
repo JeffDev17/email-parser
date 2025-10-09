@@ -2,6 +2,12 @@
 
 Sistema de processamento automatizado de emails (.eml) para extração de informações de clientes.
 
+## 🌐 Demo Online
+
+**Aplicação disponível em:** https://demo-u37w.onrender.com/
+
+*Banco de dados hospedado no Supabase e sistema de filas no Upstash Redis.*
+
 ## Sobre o Projeto
 
 Desenvolvi este sistema em Ruby on Rails para processar arquivos `.eml` de diferentes remetentes, extrair informações estruturadas de clientes (nome, email, telefone, produto de interesse) e persistir em banco de dados com histórico completo de processamento.
