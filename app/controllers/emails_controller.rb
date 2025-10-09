@@ -20,7 +20,14 @@ class EmailsController < ApplicationController
 
     files_array.each_with_index do |file, index|
       temp_path = save_temp_file(file, index)
-      ProcessEmailJob.perform_later(temp_path)
+
+      # Em produção, processa direto para evitar custo de worker
+      # Em desenvolvimento, usa background job (Sidekiq)
+      if Rails.env.production?
+        ProcessEmailJob.perform_now(temp_path)
+      else
+        ProcessEmailJob.perform_later(temp_path)
+      end
     end
 
     file_count = files_array.size
