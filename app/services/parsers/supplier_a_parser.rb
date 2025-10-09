@@ -2,10 +2,6 @@ module Parsers
   class SupplierAParser < BaseParser
     DOMAIN = "fornecedorA.com"
 
-    def self.can_handle?(email)
-      email.from&.first&.include?(DOMAIN)
-    end
-
     private
 
     def extract_name

@@ -1,6 +1,8 @@
 module Parsers
   class BaseParser
     def self.can_handle?(email)
+      return false unless const_defined?(:DOMAIN)
+      email.from&.first&.include?(const_get(:DOMAIN))
     end
 
     def initialize(email)
@@ -18,25 +20,13 @@ module Parsers
       }
     end
 
-    private
+  private
 
-    attr_reader :email, :body
+  attr_reader :email, :body
 
-    def extract_name
-    end
-
-    def extract_email
-    end
-
-    def extract_phone
-    end
-
-    def extract_product_code
-    end
-
-    def extract_field(text, pattern)
-      match = text.match(pattern)
-      match[1].strip if match
-    end
+  def extract_field(text, pattern)
+    match = text.match(pattern)
+    match[1].strip if match
+  end
   end
 end

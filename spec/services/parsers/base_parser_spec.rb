@@ -26,24 +26,6 @@ RSpec.describe Parsers::BaseParser do
     end
   end
 
-  describe '#parse' do
-    it 'returns a hash with all required fields' do
-      result = parser.parse
-
-      expect(result).to be_a(Hash)
-      expect(result).to have_key(:name)
-      expect(result).to have_key(:email)
-      expect(result).to have_key(:phone)
-      expect(result).to have_key(:product_code)
-      expect(result).to have_key(:subject)
-    end
-
-    it 'includes the email subject' do
-      result = parser.parse
-      expect(result[:subject]).to eq('Test Email')
-    end
-  end
-
   describe '#extract_field' do
     it 'extracts field using pattern' do
       body = "Nome: João Silva\nEmail: joao@example.com"
