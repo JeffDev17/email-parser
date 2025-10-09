@@ -70,6 +70,4 @@ test:
 #
 production:
   <<: *default
-  database: email_parser_production
-  username: email_parser
-  password: <%= ENV["EMAIL_PARSER_DATABASE_PASSWORD"] %>
+  url: <%= ENV["DATABASE_URL"] %>
