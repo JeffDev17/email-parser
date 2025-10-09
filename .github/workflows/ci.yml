@@ -61,5 +61,8 @@ jobs:
         run: |
           bundle exec rails db:create db:migrate
       
+      - name: Create fixtures directory
+        run: mkdir -p spec/fixtures
+      
       - name: Run tests
         run: bundle exec rspec

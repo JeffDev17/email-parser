@@ -157,7 +157,7 @@ docker-compose exec web rspec spec/services/email_processor_spec.rb
 
 **Todos os testes devem passar:**
 ```
-118 examples, 0 failures
+109 examples, 0 failures
 ```
 
 ---
