@@ -6,7 +6,7 @@ Sistema de processamento automatizado de emails (.eml) para extração de inform
 
 **Aplicação disponível em:** https://demo-u37w.onrender.com/
 
-*Banco de dados hospedado no Supabase e sistema de filas no Upstash Redis.*
+*Banco de dados hospedado no Supabase e sistema de filas no Upstash.*
 
 ## Sobre o Projeto
 
